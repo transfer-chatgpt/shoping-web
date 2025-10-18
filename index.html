@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trendora Online Store</title>
+  <style>
+    /* ===== Google Fonts ===== */
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+    /* ===== Reset & Base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #fdfdfd;
+      color: #222;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+      border-radius: 30px;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(135deg, #000000, #1c1c1c);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 35px;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    header img {
+      width: 120px;
+      height: auto;
+      transition: 0.3s ease;
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+    nav ul li a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      padding: 6px 10px;
+      transition: 0.3s;
+      border-radius: 5px;
+    }
+    nav ul li a:hover {
+      background: #ff007f;
+      color: #fff;
+    }
+    .search-container {
+      display: flex;
+      align-items: center;
+    }
+    .search-container input {
+      padding: 6px 14px;
+      border-radius: 25px;
+      border: 1px solid #777;
+      width: 150px;
+      background: #111;
+      color: #fff;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .search-container input:focus {
+      border-color: #ff69b4;
+      outline: none;
+    }
+    .search-container button {
+      background: #ff007f;
+      color: #fff;
+      margin-left: 6px;
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+    }
+    .search-container button:hover {
+      background: #ff3399;
+    }
+
+    /* ===== Hero Section ===== */
+    #home {
+      position: relative;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url(" https://t4.ftcdn.net/jpg/03/06/69/49/360_F_306694930_S3Z8H9Qk1MN79ZUe7bEWqTFuonRZdemw.jpg ") center/cover no-repeat;
+    }
+    #home h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 12px rgba(0,0,0,0.5);
+    }
+    #home button {
+      background: linear-gradient(135deg, #ff007f, #ff4fb3);
+      color: #fff;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+    }
+    #home button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(255, 0, 127, 0.5);
+    }
+
+    /* ===== Shop Section ===== */
+    #shop {
+      padding: 70px 25px;
+      background: #fafafa;
+    }
+    #shop h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 45px;
+      font-weight: 700;
+      color: #111;
+    }
+    .shop-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    .product-card h3 {
+      font-size: 1.1rem;
+      margin: 12px 0 6px;
+    }
+    .product-card p {
+      color: #ff007f;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .product-card button {
+      background: #111;
+      color: #fff;
+      padding: 10px 25px;
+    }
+    .product-card button:hover {
+      background: #ff007f;
+    }
+
+    /* ===== About Section ===== */
+    #about {
+      padding: 80px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fff, #f7f7f7);
+    }
+    #about p {
+      flex: 1 1 360px;
+      font-size: 1rem;
+      color: #222;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    #about img {
+      flex: 1 1 340px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== Contact Section ===== */
+    #contact {
+      padding: 70px 20px;
+      text-align: center;
+      background: #f8f8f8;
+    }
+    #contact h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #111;
+    }
+    #contact form {
+      max-width: 500px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    #contact input,
+    #contact textarea {
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    #contact input:focus,
+    #contact textarea:focus {
+      border-color: #ff69b4;
+      box-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+      outline: none;
+    }
+    #contact button {
+      background: linear-gradient(135deg, #ff007f, #ff4fb3);
+      color: #fff;
+      padding: 12px 25px;
+      font-size: 1rem;
+    }
+    #contact button:hover {
+      transform: scale(1.05);
+    }
+    #contact p {
+      font-weight: 600;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 25px 20px;
+    }
+    footer li {
+      list-style: none;
+      margin: 8px 0;
+      font-weight: 500;
+    }
+    footer li:hover {
+      color: #ff69b4;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      nav ul {
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .search-container input {
+        width: 120px;
+      }
+      #home h1 {
+        font-size: 2.2rem;
+      }
+      #about {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <img src="https://cdn.vectorstock.com/i/1000v/93/03/shopping-bag-line-icon-on-black-background-vector-26849303.jpg" alt="Trendora Logo">
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="search-container">
+      <form action="/search" method="get">
+        <input type="search" name="q" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section id="home">
+    <div>
+       "
+      <button onclick="scrollToShop()">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- ===== Shop Section ===== -->
+  <section id="shop">
+    <h2>Our Trending Products</h2>
+    <div class="shop-container">
+      <!-- Original 10 Products -->
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/71MXmswILHL._AC_UY218_.jpg" alt="iPhone 17">
+        <h3>iPhone 17</h3>
+        <p>?1,49,900</p>
+        <button onclick="addToCart('iPhone 17')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/61CS57besdL._UF894,1000_QL80_.jpg" alt="Kaju Katli">
+        <h3>Kaju Katli</h3>
+        <p>?115</p>
+        <button onclick="addToCart('Kaju Katli')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/61gvNkugY4L._AC_UL320_.jpg" alt="Noise smartwatch">
+        <h3>Noise Smartwatch</h3>
+        <p>?1,999</p>
+        <button onclick="addToCart('Noise Smartwatch')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/71Nwtop9jtL._AC_UY218_.jpg" alt="Samsung Galaxy S24">
+        <h3>Samsung Galaxy S24</h3>
+        <p>?79,999</p>
+        <button onclick="addToCart('Samsung Galaxy S24')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/51gCpv7DO4L._SX679_.jpg" alt="Macbook">
+        <h3>Macbook</h3>
+        <p>?1,99,999</p>
+        <button onclick="addToCart('Macbook')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/71U3l9gAkHL._SL1360_.jpg" alt="Rich Dad-poor Dad">
+        <h3>Rich Dad-poor Dad (Marathi)</h3>
+        <p>?999</p>
+        <button onclick="addToCart('Rich Dad-poor Dad')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/61Sd++pcbcL._SY425_.jpg" alt="Chhava">
+        <h3>Chhava</h3>
+        <p>?399</p>
+        <button onclick="addToCart('Chhava')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://images-eu.ssl-images-amazon.com/images/I/81IljEVifkL._AC_UL232_SR232,232_.jpg" alt="Frame">
+        <h3>Frame image of phule couple</h3>
+        <p>?1,999</p>
+        <button onclick="addToCart('Frame image')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/71oIIisjWJL._SY450_.jpg" alt="BOT earphone">
+        <h3>BOT Ear-phone</h3>
+        <p>?999</p>
+        <button onclick="addToCart('BOT ear-phone')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://www.eourmart.com/cdn/shop/products/gita.webp?v=1675680091&width=493" alt="Bhagwat Gita">
+        <h3>Bhagwat Gita</h3>
+        <p>?349</p>
+        <button onclick="addToCart('Bhagwat Gita')">Add to Cart</button>
+      </div>
+
+      <!-- ===== Extra 10 Products ===== -->
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/51hAAMX6sBL._SY300_SX300_QL70_FMwebp_.jpg  " alt="Product 11">
+        <h3>redmi 13 5g pro</h3>
+        <p>?14,999</p>
+        <button onclick="addToCart('redmi 13 5g pro ')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv86otPnBY4kz1Z3LQqPc7r1Lp7N6USJW_rQ&s" alt="Product 12">
+        <h3>slolar plates</h3>
+        <p>? 2,999</p>
+        <button onclick="addToCart('slolar plate ')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/31kS9MQGcQL._SX342_SY445_QL70_FMwebp_.jpg " alt="Product 13">
+        <h3>Ai powerd Ac</h3>
+        <p>?50,999 </p>
+        <button onclick="addToCart('Ai powerd Ac ')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/616ra4QyHJL._AC_UL640_QL65_.jpg " alt="Product 14">
+        <h3>Haier refigirator</h3>
+        <p>?35,499</p>
+        <button onclick="addToCart('Haier refigirator ')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://m.media-amazon.com/images/I/81bNlBqlmjL._AC_UY218_.jpg " alt="Product 15">
+        <h3>sansung ulra 49 TV </h3>
+        <p>?49,999</p>
+        <button onclick="addToCart('sansung ulra 49 TV')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://s3ng.cashify.in/cashify/store/product/777dde9e0cc04d1998576c55a8b2d3dd.png?w=576&dpr=1.0 " alt="Product 16">
+        <h3>Smartwatch 54gh</h3>
+        <p>?4,599></p>
+        <button onclick="addToCart('Smartwatch 54gh ')">Add to Cart</button>
+      
+    </div>
+  </section>
+
+  <!-- ===== About Section ===== -->
+  <section id="about">
+    <p>
+      Trendora is a premium e-commerce destination offering handpicked
+      products from electronics to lifestyle essentials. With our
+      easy-to-use platform, fast delivery, and secure checkout,
+      we make shopping elegant, simple, and rewarding.
+      Discover quality and trust in every purchase with Trendora.
+    </p>
+    <img src="https://www.shutterstock.com/image-photo/shopping-forever-fulllength-photo-mom-260nw-1659515515.jpg" alt="shopping illustration" />
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+      <input type="email" id="email" name="email" placeholder="Your Email" required />
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p>?? +91 9876543210 | ?? support@trendora.com | ?? Mumbai, India</p>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <ul>
+      <li>Instagram | YouTube | Twitter</li>
+      <li>&copy; 2025 A clone project by Avinash Waghmare MIT CSN</li>
+    </ul>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    function addToCart(productName) {
+      alert(productName + " added to your cart ??");
+    }
+
+    function scrollToShop() {
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document
+      .getElementById("contact-form")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        alert(`Thank you, ${name}! Your message has been sent ?`);
+        this.reset();
+      });
+  </script>
+</body>
+</html>
